@@ -6,3 +6,9 @@ from app.config import settings
 
 engine = create_engine(settings.database_url)
 SessionLocal = sessionmaker(bind=engine)
+
+#открывает сессию на время запроса и закрывает ее после
+def get_db():
+    with SessionLocal() as session:
+        yield session
+
