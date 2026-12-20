@@ -27,6 +27,9 @@ class PlaceOut(BaseModel):
 
 # ---------- Поездки ----------
 
+MAX_TRIP_DAYS = 7
+MAX_PLACES_PER_DAY = 10
+
 
 class StartPoint(BaseModel):
     lat: float = Field(ge=-90, le=90)
@@ -41,16 +44,24 @@ class TripPlaceIn(BaseModel):
 
 class TripCreate(BaseModel):
     city_id: int
-    date: date
+    start_date: date
+    end_date: date
     start_time: time
     end_time: time
     start_point: StartPoint | None = None
     lunch_enabled: bool = False
-    lunch_duration_min: int = Field(default=60, ge=15, le=180)
-    places: list[TripPlaceIn] = Field(min_length=1, max_length=10)
+    lunch_duration_min: int = Field(default=60, ge=15, le=120)
+    places: list[TripPlaceIn] = Field(min_length=1, max_length=MAX_TRIP_DAYS * MAX_PLACES_PER_DAY)
 
     @model_validator(mode="after")
     def check_trip(self):
+        if self.end_date < self.start_date:
+            raise ValueError("end_date не может быть раньше start_date")
+        days = (self.end_date - self.start_date).days + 1
+        if days > MAX_TRIP_DAYS:
+            raise ValueError(f"Поездка — не больше {MAX_TRIP_DAYS} дней")
+        if len(self.places) > days * MAX_PLACES_PER_DAY:
+            raise ValueError(f"Не больше {MAX_PLACES_PER_DAY} мест на день")
         if self.end_time <= self.start_time:
             raise ValueError("end_time должен быть позже start_time")
         ids = [p.place_id for p in self.places]
@@ -69,11 +80,54 @@ class TripPlaceOut(BaseModel):
 class TripOut(BaseModel):
     id: int
     city_id: int
-    date: date
+    start_date: date
+    end_date: date
     start_time: time
     end_time: time
     start_point: StartPoint | None
     lunch_enabled: bool
     lunch_duration_min: int
     created_at: datetime
+    optimized_at: datetime | None
     places: list[TripPlaceOut]
+
+
+# ---------- Маршрут ----------
+
+
+class StopOut(BaseModel):
+    position: int
+    kind: str  # "place" | "lunch"
+    place_id: int | None
+    name: str | None
+    lat: float | None
+    lon: float | None
+    arrival: time
+    wait_min: int
+    start: time
+    departure: time
+    travel_min: int
+
+
+class DayOut(BaseModel):
+    id: int
+    date: date
+    start_time: time
+    end_time: time
+    total_travel_min: int
+    stops: list[StopOut]
+    route: list[list[float]]  # линия маршрута: [[lon, lat], ...]
+
+
+class SkippedOut(BaseModel):
+    place_id: int
+    name: str
+    reason: str  # "closed" | "no_time"
+
+
+class ItineraryOut(BaseModel):
+    trip_id: int
+    optimized_at: datetime | None
+    start_point: StartPoint | None
+    days: list[DayOut]
+    skipped: list[SkippedOut]
