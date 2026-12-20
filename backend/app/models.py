@@ -64,9 +64,13 @@ class Trip(Base):
     start_date: Mapped[date]
     end_date: Mapped[date]
     created_at: Mapped[datetime] = mapped_column(server_default=func.now())
+    optimized_at: Mapped[datetime | None]
 
     places: Mapped[list["TripPlace"]] = relationship(cascade="all, delete-orphan")
-    days: Mapped[list["ItineraryDay"]] = relationship(cascade="all, delete-orphan")
+    days: Mapped[list["ItineraryDay"]] = relationship(
+        order_by="ItineraryDay.date", cascade="all, delete-orphan"
+    )
+    skipped: Mapped[list["SkippedPlace"]] = relationship(cascade="all, delete-orphan")
 
 
 class TripPlace(Base):
@@ -98,7 +102,6 @@ class ItineraryDay(Base):
     stops: Mapped[list["ItineraryStop"]] = relationship(
         order_by="ItineraryStop.position", cascade="all, delete-orphan"
     )
-    skipped: Mapped[list["SkippedPlace"]] = relationship(cascade="all, delete-orphan")
 
 
 class ItineraryStop(Base):
@@ -114,11 +117,15 @@ class ItineraryStop(Base):
     departure: Mapped[time]
     travel_min: Mapped[int] = mapped_column(default=0)
 
+    place: Mapped["Place | None"] = relationship()
+
 
 class SkippedPlace(Base):
     __tablename__ = "skipped_places"
 
     id: Mapped[int] = mapped_column(primary_key=True)
-    day_id: Mapped[int] = mapped_column(ForeignKey("itinerary_days.id", ondelete="CASCADE"))
+    trip_id: Mapped[int] = mapped_column(ForeignKey("trips.id", ondelete="CASCADE"))
     place_id: Mapped[int] = mapped_column(ForeignKey("places.id"))
     reason: Mapped[str] = mapped_column(String(20))  # "closed" или "no_time"
+
+    place: Mapped["Place"] = relationship()
