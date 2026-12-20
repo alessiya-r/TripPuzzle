@@ -47,3 +47,27 @@ class OptimizeResult:
     stops: list[Stop] = field(default_factory=list)
     skipped: list[Skipped] = field(default_factory=list)
     total_travel_min: int = 0
+
+
+# ---------- Поездка на несколько дней ----------
+
+
+@dataclass(frozen=True)
+class TripPlaceSpec:
+    id: int
+    duration_min: int
+    required: bool
+    hours_by_weekday: dict[int, tuple[tuple[int, int], ...]]  # 0 = понедельник
+
+
+@dataclass(frozen=True)
+class DaySpec:
+    weekday: int
+    day_start: int
+    day_end: int
+
+
+@dataclass
+class TripResult:
+    days: list[OptimizeResult]
+    skipped: list[Skipped]
