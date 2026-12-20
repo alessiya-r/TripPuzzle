@@ -1,5 +1,5 @@
 services:
-  db: #контейнер 1
+  db: # контейнер 1 — PostgreSQL
     image: postgres:18
     env_file: .env
     ports:
@@ -11,17 +11,23 @@ services:
       interval: 5s
       retries: 5
 
-  backend: #контейнер 2
+  backend: # контейнер 2 — FastAPI (миграции и каталог применяются при старте)
     build: ./backend
     env_file: .env
     environment:
       DATABASE_URL: postgresql+psycopg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
-
     ports:
       - "8000:8000"
     depends_on:
       db:
         condition: service_healthy
+
+  frontend: # контейнер 3 — собранный React + nginx
+    build: ./frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
 
 volumes:
   pgdata:
