@@ -1,7 +1,10 @@
 import json
 from datetime import time
 from pathlib import Path
+
 from sqlalchemy import select
+from sqlalchemy.orm import Session
+
 from app.db import SessionLocal
 from app.models import City, OpeningHours, Place
 
@@ -25,32 +28,34 @@ def build_hours(item: dict) -> list[OpeningHours]:
     ]
 
 
-def seed() -> None:
+def seed_catalog(session: Session) -> int:
+    """Загружает каталог в базу. Возвращает число добавленных мест (0 — уже загружен)."""
     data = json.loads(DATA_FILE.read_text(encoding="utf-8"))
+    if session.scalar(select(City).where(City.name == data["city"])):
+        return 0
 
-    with SessionLocal() as session:
-        existing = session.scalar(select(City).where(City.name == data["city"]))
-        if existing:
-            print("Каталог уже загружен, пропускаю")
-            return
-
-        city = City(name=data["city"])
-        for item in data["places"]:
-            city.places.append(
-                Place(
-                    name=item["name"],
-                    category=item["category"],
-                    lat=item["lat"],
-                    lon=item["lon"],
-                    default_duration_min=item["default_duration_min"],
-                    description=item.get("description"),
-                    opening_hours=build_hours(item),
-                )
+    city = City(name=data["city"])
+    for item in data["places"]:
+        city.places.append(
+            Place(
+                name=item["name"],
+                category=item["category"],
+                lat=item["lat"],
+                lon=item["lon"],
+                default_duration_min=item["default_duration_min"],
+                description=item.get("description"),
+                opening_hours=build_hours(item),
             )
+        )
+    session.add(city)
+    session.commit()
+    return len(city.places)
 
-        session.add(city)
-        session.commit()
-        print(f"Загружено мест: {len(city.places)}")
+
+def seed() -> None:
+    with SessionLocal() as session:
+        added = seed_catalog(session)
+    print(f"Загружено мест: {added}" if added else "Каталог уже загружен, пропускаю")
 
 
 if __name__ == "__main__":
