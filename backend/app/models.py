@@ -1,5 +1,5 @@
 from datetime import date, datetime, time
-from sqlalchemy import ForeignKey, SmallInteger, String, Text, UniqueConstraint, func
+from sqlalchemy import JSON, ForeignKey, SmallInteger, String, Text, UniqueConstraint, func
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
 
@@ -98,6 +98,7 @@ class ItineraryDay(Base):
     start_lon: Mapped[float | None]
     lunch_enabled: Mapped[bool] = mapped_column(default=False)
     lunch_duration_min: Mapped[int] = mapped_column(default=60)
+    route_geometry: Mapped[list | None] = mapped_column(JSON)  # линия по улицам [[lon, lat], ...]
 
     stops: Mapped[list["ItineraryStop"]] = relationship(
         order_by="ItineraryStop.position", cascade="all, delete-orphan"

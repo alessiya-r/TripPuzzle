@@ -1,12 +1,13 @@
 from datetime import timedelta
 
 from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi.concurrency import run_in_threadpool
 from sqlalchemy import select
 from sqlalchemy.orm import Session, selectinload
 
+from app import routing
 from app.db import get_db
 from app.models import City, ItineraryDay, ItineraryStop, Place, SkippedPlace, Trip, TripPlace
-from app.optimizer.travel import build_travel_matrix
 from app.schemas import ItineraryOut, StartPoint, TripCreate, TripOut, TripPlaceOut
 from app.services import itinerary
 
@@ -105,13 +106,20 @@ def get_trip(trip_id: int, db: Session = Depends(get_db)):
 
 
 @router.post("/{trip_id}/optimize", response_model=ItineraryOut)
-def optimize_trip(trip_id: int, db: Session = Depends(get_db)):
-    trip = load_trip(db, trip_id)
-    matrix = build_travel_matrix(itinerary.start_point(trip), itinerary.trip_coords(trip))
-    result = itinerary.solve(trip, matrix)
-    itinerary.save_result(trip, result)
-    db.commit()
-    return itinerary.to_itinerary_out(load_trip(db, trip_id))
+async def optimize_trip(trip_id: int, db: Session = Depends(get_db)):
+    # Работа с БД и сам расчёт — синхронные, поэтому уходят в пул потоков;
+    # сетевые запросы к openrouteservice — асинхронные и не блокируют сервер.
+    trip = await run_in_threadpool(load_trip, db, trip_id)
+    matrix, _source = await routing.travel_matrix(itinerary.start_point(trip), itinerary.trip_coords(trip))
+    result = await run_in_threadpool(itinerary.solve, trip, matrix)
+    lines = await routing.route_lines(itinerary.day_points(trip, result))
+
+    def save() -> ItineraryOut:
+        itinerary.save_result(trip, result, lines)
+        db.commit()
+        return itinerary.to_itinerary_out(load_trip(db, trip_id))
+
+    return await run_in_threadpool(save)
 
 
 @router.get("/{trip_id}/itinerary", response_model=ItineraryOut)

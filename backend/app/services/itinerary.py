@@ -1,6 +1,5 @@
 """Связка API ↔ оптимизатор: собрать задачу из БД, решить, сохранить результат."""
 
-from collections.abc import Callable
 from datetime import datetime, time
 
 from app.models import ItineraryStop, SkippedPlace, Trip
@@ -10,7 +9,6 @@ from app.optimizer.timeutils import to_minutes
 from app.schemas import DayOut, ItineraryOut, SkippedOut, StartPoint, StopOut
 
 Coord = tuple[float, float]  # (lat, lon)
-MatrixFn = Callable[[Coord | None, list[Coord]], list[list[int]]]
 
 
 def minutes_to_time(m: int) -> time:
@@ -55,8 +53,23 @@ def solve(trip: Trip, travel_matrix: list[list[int]]) -> TripResult:
     return plan_trip(specs, days, travel_matrix, lunch)
 
 
-def save_result(trip: Trip, result: TripResult) -> None:
-    for day, day_result in zip(trip.days, result.days, strict=True):
+def day_points(trip: Trip, result: TripResult) -> list[list[Coord]]:
+    """Точки маршрута каждого дня по порядку: старт (если есть) и посещённые места."""
+    start = start_point(trip)
+    coord_by_id = {tp.place_id: (tp.place.lat, tp.place.lon) for tp in trip.places}
+    points = []
+    for day_result in result.days:
+        visited = [coord_by_id[s.place_id] for s in day_result.stops if s.kind == "place"]
+        points.append(([start] if start and visited else []) + visited)
+    return points
+
+
+def save_result(
+    trip: Trip, result: TripResult, route_lines: list[list[list[float]] | None] | None = None
+) -> None:
+    lines = route_lines or [None] * len(result.days)
+    for day, day_result, line in zip(trip.days, result.days, lines, strict=True):
+        day.route_geometry = line
         day.stops.clear()
         for position, s in enumerate(day_result.stops):
             day.stops.append(
@@ -75,7 +88,7 @@ def save_result(trip: Trip, result: TripResult) -> None:
     trip.optimized_at = datetime.now()
 
 
-def to_itinerary_out(trip: Trip, routes: dict[int, list[list[float]]] | None = None) -> ItineraryOut:
+def to_itinerary_out(trip: Trip) -> ItineraryOut:
     start = start_point(trip)
     days = []
     for day in trip.days:
@@ -98,7 +111,7 @@ def to_itinerary_out(trip: Trip, routes: dict[int, list[list[float]]] | None = N
                     travel_min=s.travel_min,
                 )
             )
-        route = (routes or {}).get(day.id) or straight_route(start, stops)
+        route = day.route_geometry or straight_route(start, stops)
         days.append(
             DayOut(
                 id=day.id,
