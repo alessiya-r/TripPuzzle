@@ -1,20 +1,17 @@
-import { useEffect, useState } from 'react'
+import { Route, Routes } from 'react-router-dom'
+
+import HomePage from './pages/HomePage'
+import PlanPage from './pages/PlanPage'
+import TripPage from './pages/TripPage'
 
 function App() {
-  const [status, setStatus] = useState('загрузка...')
-
-  useEffect(() => {
-    fetch('http://localhost:8000/api/health')
-      .then((res) => res.json())
-      .then((data) => setStatus(data.status))
-      .catch(() => setStatus('ошибка: бэкенд недоступен'))
-  }, [])
-
   return (
-    <main>
-      <h1>TripPuzzle</h1>
-      <p>API: {status}</p>
-    </main>
+    <Routes>
+      <Route path="/" element={<HomePage />} />
+      <Route path="/plan" element={<PlanPage />} />
+      <Route path="/trips/:id" element={<TripPage />} />
+      <Route path="*" element={<HomePage />} />
+    </Routes>
   )
 }
 
