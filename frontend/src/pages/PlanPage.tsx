@@ -323,6 +323,7 @@ function PlaceCard({ place, weekdays, choice, disabled, onToggle, onChange }: Ca
   const closedAllDays = weekdays.every((d) => hoursOn(place.opening_hours, d) === 'выходной')
   const durations = [...new Set([...DURATIONS, place.default_duration_min])].sort((a, b) => a - b)
   const selected = Boolean(choice)
+  const [photoFailed, setPhotoFailed] = useState(false)
 
   return (
     <article
@@ -330,24 +331,47 @@ function PlaceCard({ place, weekdays, choice, disabled, onToggle, onChange }: Ca
         selected ? 'border-brand ring-2 ring-brand/30' : 'border-line hover:shadow-md'
       } ${disabled ? 'opacity-60' : ''}`}
     >
-      <button
-        onClick={onToggle}
-        disabled={disabled}
-        className={`relative flex h-28 items-center justify-center bg-gradient-to-br text-5xl ${cat.tint}`}
-        aria-label={selected ? `Убрать ${place.name}` : `Добавить ${place.name}`}
-      >
-        <span>{cat.icon}</span>
-        <span
-          className={`absolute right-3 top-3 flex h-7 w-7 items-center justify-center rounded-full border-2 text-sm font-bold ${
-            selected ? 'border-brand bg-brand text-white' : 'border-white bg-white/70 text-transparent'
-          }`}
+      <div className="relative">
+        <button
+          onClick={onToggle}
+          disabled={disabled}
+          className={`relative flex h-36 w-full items-center justify-center overflow-hidden bg-gradient-to-br text-5xl ${cat.tint}`}
+          aria-label={selected ? `Убрать ${place.name}` : `Добавить ${place.name}`}
         >
-          ✓
-        </span>
-        <span className="absolute bottom-2 left-3 rounded-full bg-white/80 px-2 py-0.5 text-xs font-medium text-ink">
-          {cat.label}
-        </span>
-      </button>
+          {place.image_url && !photoFailed ? (
+            <img
+              src={place.image_url}
+              alt={place.name}
+              loading="lazy"
+              onError={() => setPhotoFailed(true)}
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+          ) : (
+            <span>{cat.icon}</span>
+          )}
+          <span
+            className={`absolute right-3 top-3 flex h-7 w-7 items-center justify-center rounded-full border-2 text-sm font-bold ${
+              selected ? 'border-brand bg-brand text-white' : 'border-white bg-white/70 text-transparent'
+            }`}
+          >
+            ✓
+          </span>
+          <span className="absolute bottom-2 left-3 rounded-full bg-white/80 px-2 py-0.5 text-xs font-medium text-ink">
+            {cat.label}
+          </span>
+        </button>
+        {place.image_url && !photoFailed && place.image_credit && (
+          <a
+            href={place.image_source ?? undefined}
+            target="_blank"
+            rel="noreferrer"
+            title={`Фото: ${place.image_credit}`}
+            className="absolute bottom-2 right-2 rounded-full bg-black/45 px-1.5 text-[10px] leading-4 text-white/90 hover:bg-black/70"
+          >
+            ©
+          </a>
+        )}
+      </div>
 
       <div className="flex flex-1 flex-col p-4">
         <h3 className="font-semibold leading-snug">{place.name}</h3>

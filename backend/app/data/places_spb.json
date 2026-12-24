@@ -7,6 +7,7 @@
       "lat": 59.9398, "lon": 30.3146,
       "default_duration_min": 180,
       "description": "Один из крупнейших художественных музеев мира в Зимнем дворце.",
+      "image": {"file": "hermitage.jpg", "credit": "Florstein, CC BY-SA 4.0", "source": "https://commons.wikimedia.org/wiki/File:Winter_Palace_Panorama_4.jpg"},
       "hours": [
         {"days": [2, 3, 6], "open": "11:00", "close": "18:00"},
         {"days": [1, 4, 5], "open": "11:00", "close": "20:00"}
@@ -18,6 +19,7 @@
       "lat": 59.9390, "lon": 30.3158,
       "default_duration_min": 20,
       "description": "Главная площадь города с Александровской колонной.",
+      "image": {"file": "palace-square.jpg", "credit": "Brateevsky, CC BY-SA 4.0", "source": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%B8%D0%B4_%D0%B8%D0%B7_%D0%97%D0%B8%D0%BC%D0%BD%D0%B5%D0%B3%D0%BE_%D0%B4%D0%B2%D0%BE%D1%80%D1%86%D0%B0_%D0%BD%D0%B0_%D0%94%D0%B2%D0%BE%D1%80%D1%86%D0%BE%D0%B2%D1%83%D1%8E_%D0%BF%D0%BB%D0%BE%D1%89%D0%B0%D0%B4%D1%8C_(2013).jpg"},
       "always_open": true
     },
     {
@@ -26,6 +28,7 @@
       "lat": 59.9341, "lon": 30.3061,
       "default_duration_min": 60,
       "description": "Крупнейший православный храм города, колоннада с видом на центр.",
+      "image": {"file": "isaac-cathedral.jpg", "credit": "Florstein, CC BY-SA 4.0", "source": "https://commons.wikimedia.org/wiki/File:Saint_Isaac%27s_Cathedral_in_SPB.jpeg"},
       "hours": [
         {"days": [0, 1, 3, 4, 5, 6], "open": "10:00", "close": "18:00"}
       ]
@@ -36,6 +39,7 @@
       "lat": 59.9364, "lon": 30.3022,
       "default_duration_min": 15,
       "description": "Памятник Петру I на Сенатской площади.",
+      "image": {"file": "bronze-horseman.jpg", "credit": "Godot13, CC BY-SA 3.0", "source": "https://commons.wikimedia.org/wiki/File:The_Bronze_Horseman_(St._Petersburg,_Russia).jpg"},
       "always_open": true
     },
     {
@@ -44,6 +48,7 @@
       "lat": 59.9375, "lon": 30.3086,
       "default_duration_min": 15,
       "description": "Здание с золотым шпилем и корабликом — символ города.",
+      "image": {"file": "admiralty.jpg", "credit": "Florstein, CC BY-SA 4.0", "source": "https://commons.wikimedia.org/wiki/File:Admiralty_SPB.jpg"},
       "always_open": true
     },
     {
@@ -52,6 +57,7 @@
       "lat": 59.9343, "lon": 30.3249,
       "default_duration_min": 30,
       "description": "Собор с полукруглой колоннадой на Невском проспекте.",
+      "image": {"file": "kazan-cathedral.jpg", "credit": "Wolfgang Moroder, CC BY-SA 3.0", "source": "https://commons.wikimedia.org/wiki/File:Kazan_Cathedral_Saint_Petersburg.jpg"},
       "hours": [
         {"days": [0, 1, 2, 3, 4, 5, 6], "open": "08:00", "close": "20:00"}
       ]
@@ -62,6 +68,7 @@
       "lat": 59.9400, "lon": 30.3289,
       "default_duration_min": 45,
       "description": "Храм на месте покушения на Александра II, знаменит мозаиками.",
+      "image": {"file": "savior-on-blood.jpg", "credit": "AndreyWi, CC BY-SA 3.0", "source": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%BE%D0%B1%D0%BE%D1%80_%D0%92%D0%BE%D1%81%D0%BA%D1%80%D0%B5%D1%81%D0%B5%D0%BD%D0%B8%D1%8F_%D0%A5%D1%80%D0%B8%D1%81%D1%82%D0%BE%D0%B2%D0%B0_1.jpg"},
       "hours": [
         {"days": [0, 1, 2, 3, 4, 5, 6], "open": "10:30", "close": "18:00"}
       ]
@@ -72,6 +79,7 @@
       "lat": 59.9386, "lon": 30.3323,
       "default_duration_min": 150,
       "description": "Крупнейшее собрание русского искусства в Михайловском дворце.",
+      "image": {"file": "russian-museum.jpg", "credit": "A.Savin, CC BY-SA 3.0", "source": "https://commons.wikimedia.org/wiki/File:Spb_06-2012_MichaelPalace.jpg"},
       "hours": [
         {"days": [0], "open": "10:00", "close": "20:00"},
         {"days": [2, 4, 5, 6], "open": "10:00", "close": "18:00"},
@@ -84,6 +92,7 @@
       "lat": 59.9343, "lon": 30.3436,
       "default_duration_min": 90,
       "description": "Коллекция императорских пасхальных яиц в Шуваловском дворце.",
+      "image": {"file": "faberge-museum.jpg", "credit": "Brücke-Osteuropa, общественное достояние", "source": "https://commons.wikimedia.org/wiki/File:Shuvalov_Palace_Petersburg.jpg"},
       "hours": [
         {"days": [0, 1, 2, 3, 4, 5, 6], "open": "10:00", "close": "21:00"}
       ]
@@ -94,6 +103,7 @@
       "lat": 59.9403, "lon": 30.3378,
       "default_duration_min": 90,
       "description": "Замок Павла I, филиал Русского музея.",
+      "image": {"file": "mikhailovsky-castle.jpg", "credit": "Godot13, CC BY-SA 4.0", "source": "https://commons.wikimedia.org/wiki/File:St_Michael%27s_Castle_(aerial,_2016).jpg"},
       "hours": [
         {"days": [0], "open": "10:00", "close": "20:00"},
         {"days": [2, 4, 5, 6], "open": "10:00", "close": "18:00"},
@@ -106,6 +116,7 @@
       "lat": 59.9343, "lon": 30.3351,
       "default_duration_min": 60,
       "description": "Главная улица города — прогулка от Адмиралтейства к Фонтанке.",
+      "image": {"file": "nevsky-prospect.jpg", "credit": "Vasilii Martynov, CC0", "source": "https://commons.wikimedia.org/wiki/File:Nevsky_Prospekt_20240912_114912_MP.jpg"},
       "always_open": true
     },
     {
@@ -114,6 +125,7 @@
       "lat": 59.9357, "lon": 30.3259,
       "default_duration_min": 20,
       "description": "Здание в стиле модерн с книжным магазином «Дом книги».",
+      "image": {"file": "singer-house.jpg", "credit": "Florstein, CC BY-SA 4.0", "source": "https://commons.wikimedia.org/wiki/File:Singer_House_SPB_01.jpg"},
       "hours": [
         {"days": [0, 1, 2, 3, 4, 5, 6], "open": "09:00", "close": "23:00"}
       ]
@@ -124,6 +136,7 @@
       "lat": 59.9343, "lon": 30.3407,
       "default_duration_min": 20,
       "description": "Исторический гастроном с роскошными интерьерами модерна.",
+      "image": {"file": "eliseev-store.jpg", "credit": "Florstein, CC BY-SA 4.0", "source": "https://commons.wikimedia.org/wiki/File:Eliseevs%27_House_SPB_01.jpg"},
       "hours": [
         {"days": [0, 1, 2, 3, 4, 5, 6], "open": "10:00", "close": "22:00"}
       ]
@@ -134,6 +147,7 @@
       "lat": 59.9445, "lon": 30.3360,
       "default_duration_min": 60,
       "description": "Старейший сад города с мраморными скульптурами и фонтанами.",
+      "image": {"file": "summer-garden.jpg", "credit": "George Shuklin, CC BY-SA 1.0", "source": "https://commons.wikimedia.org/wiki/File:%D0%92%D1%85%D0%BE%D0%B4_%D0%B2_%D0%9B%D0%B5%D1%82%D0%BD%D0%B8%D0%B9_%D1%81%D0%B0%D0%B4.jpg"},
       "hours": [
         {"days": [0, 1, 2, 3, 4, 5, 6], "open": "10:00", "close": "22:00"}
       ]
@@ -144,6 +158,7 @@
       "lat": 59.9437, "lon": 30.3315,
       "default_duration_min": 20,
       "description": "Площадь-сквер с Вечным огнём рядом с Летним садом.",
+      "image": {"file": "field-of-mars.jpg", "credit": "Godot13, CC BY-SA 4.0", "source": "https://commons.wikimedia.org/wiki/File:RUS-2016-Aerial-SPB-Field_of_Mars.jpg"},
       "always_open": true
     },
     {
@@ -152,6 +167,7 @@
       "lat": 59.9500, "lon": 30.3166,
       "default_duration_min": 120,
       "description": "Место основания города, собор с усыпальницей Романовых.",
+      "image": {"file": "peter-paul-fortress.jpg", "credit": "Godot13, CC BY-SA 4.0", "source": "https://commons.wikimedia.org/wiki/File:RUS-2016-Aerial-SPB-Peter_and_Paul_Fortress_02.jpg"},
       "hours": [
         {"days": [0, 1, 2, 3, 4, 5, 6], "open": "10:00", "close": "18:00"}
       ]
@@ -162,6 +178,7 @@
       "lat": 59.9441, "lon": 30.3065,
       "default_duration_min": 20,
       "description": "Ростральные колонны и лучший вид на Неву и Петропавловку.",
+      "image": {"file": "vasilievsky-spit.jpg", "credit": "A.Savin, Free Art License", "source": "https://commons.wikimedia.org/wiki/File:Spb_06-2017_img01_Spit_of_Vasilievsky_Island.jpg"},
       "always_open": true
     },
     {
@@ -170,6 +187,7 @@
       "lat": 59.9415, "lon": 30.3046,
       "default_duration_min": 90,
       "description": "Первый музей России, основанный Петром I.",
+      "image": {"file": "kunstkamera.jpg", "credit": "Ad Meskens, CC BY-SA 4.0", "source": "https://commons.wikimedia.org/wiki/File:Saint_Petersburg_Kunstkamera_from_Neva.jpg"},
       "hours": [
         {"days": [1, 2, 3, 4, 5, 6], "open": "11:00", "close": "19:00"}
       ]
@@ -180,6 +198,7 @@
       "lat": 59.9530, "lon": 30.3305,
       "default_duration_min": 30,
       "description": "Первое жилое здание города, построенное в 1703 году.",
+      "image": {"file": "peter-cabin.jpg", "credit": "Yanachka, общественное достояние", "source": "https://commons.wikimedia.org/wiki/File:Domick_Petra_I-2.jpg"},
       "hours": [
         {"days": [0, 2, 4, 5, 6], "open": "10:00", "close": "18:00"},
         {"days": [3], "open": "13:00", "close": "21:00"}
@@ -191,6 +210,7 @@
       "lat": 59.9554, "lon": 30.3378,
       "default_duration_min": 60,
       "description": "Легендарный крейсер-музей на Петроградской набережной.",
+      "image": {"file": "aurora.jpg", "credit": "Никонико962, CC BY-SA 4.0", "source": "https://commons.wikimedia.org/wiki/File:%D0%9A%D1%80%D0%B5%D0%B9%D1%81%D0%B5%D1%80_1-%D0%B3%D0%BE_%D1%80%D0%B0%D0%BD%D0%B3%D0%B0_%D0%91%D0%B0%D0%BB%D1%82%D0%B8%D0%B9%D1%81%D0%BA%D0%BE%D0%B3%D0%BE_%D1%84%D0%BB%D0%BE%D1%82%D0%B0_%C2%AB%D0%90%D0%B2%D1%80%D0%BE%D1%80%D0%B0%C2%BB_%D0%B2_%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%D0%B5_2022_04.jpg"},
       "hours": [
         {"days": [2, 3, 4, 5, 6], "open": "11:00", "close": "18:00"}
       ]
@@ -201,6 +221,7 @@
       "lat": 59.9291, "lon": 30.2894,
       "default_duration_min": 60,
       "description": "Остров-парк с кафе и выставками на месте старой верфи.",
+      "image": {"file": "new-holland.jpg", "credit": "A.Savin, Free Art License", "source": "https://commons.wikimedia.org/wiki/File:Spb_06-2017_img33_New_Holland.jpg"},
       "hours": [
         {"days": [0, 1, 2, 3, 4, 5, 6], "open": "09:00", "close": "22:00"}
       ]
@@ -211,6 +232,7 @@
       "lat": 59.9294, "lon": 30.2994,
       "default_duration_min": 90,
       "description": "Дворец на Мойке с домашним театром, место убийства Распутина.",
+      "image": {"file": "yusupov-palace.jpg", "credit": "Ninaras, CC BY-SA 4.0", "source": "https://commons.wikimedia.org/wiki/File:Yusupov_Palace_on_the_Moika_River,_Saint_Petersburg.JPG"},
       "hours": [
         {"days": [0, 1, 2, 3, 4, 5, 6], "open": "11:00", "close": "17:00"}
       ]
@@ -221,6 +243,7 @@
       "lat": 59.9256, "lon": 30.2960,
       "default_duration_min": 15,
       "description": "Знаменитый театр оперы и балета (осмотр снаружи).",
+      "image": {"file": "mariinsky-theatre.jpg", "credit": "Nikolai Bulykin, CC BY-SA 4.0", "source": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3,_%D0%9C%D0%B0%D1%80%D0%B8%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D1%82%D0%B5%D0%B0%D1%82%D1%80,_%D1%84%D0%B0%D1%81%D0%B0%D0%B4_(edited_version).jpg"},
       "always_open": true
     },
     {
@@ -229,6 +252,7 @@
       "lat": 59.9489, "lon": 30.3954,
       "default_duration_min": 45,
       "description": "Бирюзовый собор Растрелли со смотровой площадкой.",
+      "image": {"file": "smolny-cathedral.jpg", "credit": "George Shuklin, CC BY-SA 1.0", "source": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%BC%D0%BE%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9_%D1%81%D0%BE%D0%B1%D0%BE%D1%80_2.jpg"},
       "hours": [
         {"days": [0, 1, 2, 3, 4, 5], "open": "08:00", "close": "20:00"},
         {"days": [6], "open": "07:00", "close": "20:00"}
@@ -240,6 +264,7 @@
       "lat": 59.9216, "lon": 30.3880,
       "default_duration_min": 60,
       "description": "Старейший монастырь города с некрополями в конце Невского.",
+      "image": {"file": "alexander-nevsky-lavra.jpg", "credit": "Godot13, CC BY-SA 4.0", "source": "https://commons.wikimedia.org/wiki/File:RUS-2016-Aerial-SPB-Alexander_Nevsky_Lavra.jpg"},
       "hours": [
         {"days": [0, 1, 2, 3, 4, 5, 6], "open": "08:00", "close": "20:00"}
       ]

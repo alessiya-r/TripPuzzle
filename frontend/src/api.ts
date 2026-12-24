@@ -15,6 +15,8 @@ export interface Place {
   default_duration_min: number
   description: string | null
   image_url: string | null
+  image_credit: string | null
+  image_source: string | null
   opening_hours: OpeningHours[]
 }
 

@@ -9,6 +9,7 @@ from app.db import SessionLocal
 from app.models import City, OpeningHours, Place
 
 DATA_FILE = Path(__file__).parent / "data" / "places_spb.json"
+PHOTOS_URL = "/places/"  # фото лежат во frontend/public/places
 
 
 def build_hours(item: dict) -> list[OpeningHours]:
@@ -28,10 +29,34 @@ def build_hours(item: dict) -> list[OpeningHours]:
     ]
 
 
+def photo_fields(item: dict) -> dict:
+    image = item.get("image")
+    if not image:
+        return {"image_url": None, "image_credit": None, "image_source": None}
+    return {
+        "image_url": PHOTOS_URL + image["file"],
+        "image_credit": image.get("credit"),
+        "image_source": image.get("source"),
+    }
+
+
+def sync_photos(session: Session, city: City, items: list[dict]) -> None:
+    """Обновляет фото у уже загруженных мест (сопоставляем по названию)."""
+    by_name = {item["name"]: item for item in items}
+    for place in city.places:
+        item = by_name.get(place.name)
+        if item:
+            for field, value in photo_fields(item).items():
+                setattr(place, field, value)
+    session.commit()
+
+
 def seed_catalog(session: Session) -> int:
     """Загружает каталог в базу. Возвращает число добавленных мест (0 — уже загружен)."""
     data = json.loads(DATA_FILE.read_text(encoding="utf-8"))
-    if session.scalar(select(City).where(City.name == data["city"])):
+    existing = session.scalar(select(City).where(City.name == data["city"]))
+    if existing:
+        sync_photos(session, existing, data["places"])
         return 0
 
     city = City(name=data["city"])
@@ -44,6 +69,7 @@ def seed_catalog(session: Session) -> int:
                 lon=item["lon"],
                 default_duration_min=item["default_duration_min"],
                 description=item.get("description"),
+                **photo_fields(item),
                 opening_hours=build_hours(item),
             )
         )
@@ -55,7 +81,7 @@ def seed_catalog(session: Session) -> int:
 def seed() -> None:
     with SessionLocal() as session:
         added = seed_catalog(session)
-    print(f"Загружено мест: {added}" if added else "Каталог уже загружен, пропускаю")
+    print(f"Загружено мест: {added}" if added else "Каталог уже загружен, обновил фото")
 
 
 if __name__ == "__main__":

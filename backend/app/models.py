@@ -29,6 +29,8 @@ class Place(Base):
     default_duration_min: Mapped[int]
     description: Mapped[str | None] = mapped_column(Text)
     image_url: Mapped[str | None] = mapped_column(String(500))
+    image_credit: Mapped[str | None] = mapped_column(String(200))
+    image_source: Mapped[str | None] = mapped_column(String(500))
 
     city: Mapped["City"] = relationship(back_populates="places")
     opening_hours: Mapped[list["OpeningHours"]] = relationship(

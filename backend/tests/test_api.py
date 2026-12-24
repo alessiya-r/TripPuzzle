@@ -1,3 +1,6 @@
+from pathlib import Path
+
+
 def trip_payload(**overrides):
     payload = {
         "city_id": 1,
@@ -23,6 +26,14 @@ def test_list_places(client):
     assert len(places) == 25
     assert places[0]["name"] == "Эрмитаж"
     assert places[0]["opening_hours"]
+
+
+def test_every_place_has_photo_with_credit(client):
+    photos = Path(__file__).parents[2] / "frontend" / "public"
+    for place in client.get("/api/places").json():
+        assert place["image_url"].startswith("/places/"), place["name"]
+        assert place["image_credit"] and place["image_source"], place["name"]
+        assert (photos / place["image_url"].lstrip("/")).is_file(), place["name"]
 
 
 def test_create_and_get_trip(client):

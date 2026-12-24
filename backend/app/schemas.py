@@ -22,6 +22,8 @@ class PlaceOut(BaseModel):
     default_duration_min: int
     description: str | None
     image_url: str | None
+    image_credit: str | None
+    image_source: str | None
     opening_hours: list[OpeningHoursOut]
 
 
