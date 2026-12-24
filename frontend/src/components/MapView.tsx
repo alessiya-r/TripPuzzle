@@ -1,10 +1,23 @@
 import 'maplibre-gl/dist/maplibre-gl.css'
 
-import { type GeoJSONSource, LngLatBounds, Map as MapLibreMap, Marker, NavigationControl, Popup } from 'maplibre-gl'
+import {
+  type GeoJSONSource,
+  LngLatBounds,
+  Map as MapLibreMap,
+  Marker,
+  NavigationControl,
+  Popup,
+  setWorkerUrl,
+} from 'maplibre-gl'
+// Воркер карты — отдельный файл. Vite сам его не копирует, поэтому подключаем явно,
+// иначе карта не рисует улицы («Worker failed to load»).
+import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url'
 import { useEffect, useRef } from 'react'
 
 import type { StartPoint } from '../api'
 import { CITY } from '../lib/format'
+
+setWorkerUrl(workerUrl)
 
 // Бесплатные векторные тайлы OpenStreetMap, ключ не нужен
 const STYLE_URL = 'https://tiles.openfreemap.org/styles/liberty'
